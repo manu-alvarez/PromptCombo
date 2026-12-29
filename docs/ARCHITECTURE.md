@@ -4,7 +4,7 @@
 
 PromptCombo permite crear proyectos guiados a partir de una necesidad, generar paquetes de artefactos editables y componer manualmente un prompt maestro a partir de bloques. El sistema debe ser:
 
-- **Offline**: el artefacto de distribución no depende de red ni de recursos externos.
+- **Offline por defecto**: el generador y compilador no dependen de red. La asistencia IA pública opcional solo se activa por acción explícita.
 - **Determinista**: la misma receta, valores y destinos producen exactamente el mismo contenido y las mismas rutas.
 - **Auditable**: datos, generador, compilador y interfaz están separados.
 - **Mantenible**: el catálogo y las recetas pueden crecer sin modificar la lógica de presentación.
@@ -27,7 +27,7 @@ src/data  ◄──  src/core  ◄──  src/ui  ◄──  src/main.js
 
 ### Alcance del producto
 
-PromptCombo compila instrucciones textuales; no ejecuta modelos ni herramientas.
+PromptCombo compila instrucciones textuales; no ejecuta herramientas ni artefactos. La asistencia opcional consulta un modelo público para proponer texto validado.
 
 - No aplica permisos, credenciales, aislamiento ni aprobaciones.
 - No implementa MCP, sesiones de modelo, checkpoints ni trazas de ejecución.
@@ -78,6 +78,8 @@ Consulta `docs/CONTRACTS.md` y `docs/adr/0001-prompt-composer-boundary.md`.
 | `core/project-store.js` | Persistencia versionada de proyectos y guardados |
 | `core/zip.js` | ZIP determinista sin compresión, con CRC32 |
 | `core/studio-intent.js` | Interpretación local de necesidades por palabras clave |
+| `core/public-assist.js` | Gateway público opcional, status/consentimiento, sin fallback |
+| `core/prompt-review.js` | Validación de propuesta textual y composición sin sustituir el original |
 | `core/clipboard.js` | Copia con Clipboard API y fallback |
 | `core/download.js` | Descargas locales de texto, JSON y blobs |
 
@@ -92,6 +94,7 @@ Consulta `docs/CONTRACTS.md` y `docs/adr/0001-prompt-composer-boundary.md`.
 | `ui/toasts.js` | Notificaciones efímeras con acciones |
 | `ui/events.js` | Conexión de eventos, teclado y Drag & Drop |
 | `ui/studio.js` | Creación guiada, proyecto, archivos, validación, guardados y exportación |
+| `ui/public-assist-widget.js` | Control optativo de consentimiento y Turnstile, resultados como texto |
 
 ## 3. Modelo de estado
 

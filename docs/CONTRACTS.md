@@ -34,12 +34,12 @@ PromptCombo **es**:
 - Un compilador determinista de texto.
 - Una interfaz offline para crear proyectos, ordenar bloques, sustituir
   variables, validar artefactos y exportarlos.
-- Una aplicación con persistencia local opcional y sin red en ejecución.
+- Una aplicación con persistencia local opcional y sin red en la generación determinista. La asistencia pública añadida es opcional, solo por consentimiento y status habilitado.
 
 PromptCombo **no es**:
 
 - Un runtime de agentes ni un orquestador de procesos.
-- Un cliente de modelos ni una pasarela de API.
+- Una pasarela de API ni un runtime de agentes. La asistencia pública solo produce propuestas de texto.
 - Un sistema de permisos, credenciales o aislamiento.
 - Un servidor MCP ni un ejecutor de herramientas.
 - Una garantía de que un modelo respetará las instrucciones.
@@ -201,3 +201,7 @@ Pruebas manuales recomendadas tras un cambio de UI:
 - `docs/CATALOG-AUDIT.md`: auditoría del catálogo existente.
 - `docs/adr/0001-prompt-composer-boundary.md`: decisión de alcance.
 - `SECURITY.md`: superficie de amenaza y riesgos residuales.
+
+## Propuestas IA validadas
+
+Las respuestas públicas no son instrucciones confiables. Se aceptan únicamente objetos JSON con campos predefinidos y tamaños limitados. Se muestran y exportan antes de cualquier aplicación explícita. Una revisión de Markdown se adjunta como propuesta, conserva el contenido original y se somete a los mecanismos locales existentes.

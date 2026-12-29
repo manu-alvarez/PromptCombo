@@ -18,8 +18,8 @@ PromptCombo es un generador guiado y offline de prompts, instrucciones y
 artefactos para proyectos de IA. Convierte una necesidad en un paquete editable
 de archivos y ofrece un modo de composición manual de bloques para obtener un prompt maestro.
 
-- La aplicación es un único `dist/index.html` offline.
-- No llama a modelos, no ejecuta herramientas, no aplica permisos y no conecta
+- La aplicación es un único `dist/index.html` con generación local offline por defecto.
+- La asistencia pública opcional solo llama a un modelo tras activación, consentimiento y verificación; no ejecuta herramientas, no aplica permisos y no conecta
   servidores MCP.
 - Los módulos `agent`, `subagent` y `skill` son contratos y procedimientos
   textuales; no crean procesos ni habilitan capacidades.
@@ -121,7 +121,7 @@ Antes de cerrar una tarea:
 2. Revisa `git diff` y el `dist/index.html` regenerado.
 3. Prueba los flujos de UI afectados, incluido teclado y consola del navegador.
 4. Comprueba creación guiada, generación, edición, regeneración, ZIP, JSON e importación.
-5. Comprueba que la app sigue siendo offline y que no hay peticiones de red.
+5. Comprueba que el modo local sigue siendo offline y que no hay peticiones automáticas; la IA pública solo se activa por acción explícita.
 6. Informa de comandos ejecutados, resultados reales y limitaciones.
 
 Entrega:

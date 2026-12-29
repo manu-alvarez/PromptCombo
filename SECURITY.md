@@ -13,7 +13,7 @@ PromptCombo es una aplicación estática y local. No tiene backend, autenticaci�
 - Exposición accidental si se cambia la interfaz de escucha o se añade un proxy.
 - Prompt o archivo generado que se reutiliza en un runtime externo con herramientas y permisos.
 
-PromptCombo no ejecuta modelos, herramientas, MCP ni código del usuario ni de los artefactos generados.
+PromptCombo no ejecuta herramientas, MCP ni código del usuario ni de los artefactos generados. La asistencia de texto opcional consulta el gateway público únicamente con autorización y verificación.
 
 ## Controles implementados
 
@@ -23,9 +23,9 @@ PromptCombo no ejecuta modelos, herramientas, MCP ni código del usuario ni de l
 - Los proyectos del generador se validan y limitan antes de guardar, importar o exportar.
 - Rutas de artefactos relativas, sin traversal, duplicados ni colisiones; ZIP con UTF-8 y CRC.
 - JSON de proyecto validado antes de sustituir el proyecto actual; límite de 2 MB.
-- Sin peticiones de red en tiempo de ejecución.
+- Sin peticiones de red automáticas. La asistencia opcional consulta status y Turnstile solo al activar, y envía el texto seleccionado solo con consentimiento.
 - El prompt compilado declara que no concede herramientas ni permisos, exige autorización para acciones sensibles y trata documentos externos como datos no confiables.
-- Sin ejecución de modelos, herramientas, MCP ni código introducido por el usuario.
+- Sin ejecución local de modelos, herramientas, MCP ni código introducido por el usuario; la asistencia pública únicamente obtiene propuestas de texto.
 - Servidor con raíz fija, resolución de rutas reales y bloqueo de path traversal y enlaces simbólicos fuera de la raíz.
 - Solo `GET` y `HEAD`; respuestas `405` para el resto.
 - Cabeceras `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` y `Permissions-Policy` restrictiva.
@@ -40,7 +40,7 @@ PromptCombo no ejecuta modelos, herramientas, MCP ni código del usuario ni de l
 - Los artefactos generados son texto revisable: no se instalan ni se ejecutan, pero el usuario puede copiarlos a un sistema con permisos propios.
 - Un proyecto importado puede contener rutas o contenido no deseados; se valida la estructura, pero la revisión del contenido sigue siendo humana.
 - La aplicación no evalúa la veracidad ni la seguridad del comportamiento de un modelo externo.
-- La composición y las variables pueden contener información sensible y se guardan en `localStorage` del navegador si la persistencia está activa. El usuario puede desactivarla y borrar la copia; no se transmiten por red.
+- La composición y las variables pueden contener información sensible y se guardan en `localStorage` del navegador si la persistencia está activa. El usuario puede desactivarla y borrar la copia; no se transmiten automáticamente. La asistencia opcional permite enviar exclusivamente la necesidad o archivo Markdown seleccionado; evita datos sensibles y revisa antes de autorizar.
 - El portapapeles depende de permisos y contexto seguro del navegador.
 - El servicio local escucha en `127.0.0.1`; no debe cambiarse a `0.0.0.0` sin una revisión de red y firewall.
 

@@ -1371,3 +1371,5 @@ body[data-view="studio"] .topbar-status .status-meta-dim {
     margin: 8px 10px 0;
   }
 }
+
+.studio-ai-card{margin:14px 0;padding:14px;border:1px solid rgba(0,243,255,.25);border-radius:12px;background:rgba(9,18,37,.9);min-width:0}.studio-ai-card summary{cursor:pointer;color:#76f6ff;font-weight:650}.studio-ai-card pre,.studio-ai-card .public-assist-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto;color:#d7eaff}.studio-ai-card .public-assist-button{font:inherit;background:#153043;color:#d9fdff;border:1px solid #269baa;border-radius:8px;padding:8px 12px;cursor:pointer;margin:4px 0}.studio-ai-card .public-assist-button:disabled{opacity:.5}.studio-ai-card .public-assist-consent{display:flex;align-items:flex-start;gap:8px}.studio-ai-card [hidden]{display:none!important}.studio-ai-card .public-assist-note{font-size:.84rem;color:#a6bad3}.studio-ai-card p{margin:8px 0}

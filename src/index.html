@@ -131,7 +131,7 @@
           <button class="text-button" type="button" data-view="advanced">Abrir composición manual</button>
         </div>
 
-        <div class="studio-suggestion" id="goalSuggestion" hidden></div>
+        <div class="studio-suggestion" id="goalSuggestion" hidden></div><details class="studio-ai-card"><summary>IA pública Free · refinar necesidad (opcional)</summary><p class="studio-muted">La IA propone objetivo, restricciones y criterios de aceptación. Revísalos y aplica el borrador al generador local. No se envía nada hasta tu autorización.</p><div id="goalAiWidget"></div><p id="goalAiStatus" role="status"></p><pre id="goalAiPreview" hidden></pre><div class="artifact-actions"><button type="button" class="ui-button primary" id="goalAiApply" disabled>Aplicar necesidad refinada</button><button type="button" class="ui-button ghost" id="goalAiDownload" disabled>Descargar borrador JSON</button></div></details>
       </div>
 
       <section class="studio-section" aria-labelledby="familyTitle">
@@ -145,7 +145,7 @@
         <div class="family-grid" id="familyGrid"></div>
       </section>
 
-      <p class="studio-note">La sugerencia se basa en palabras clave y plantillas locales. No es un modelo generativo y no envía datos a ningún servicio.</p>
+      <p class="studio-note">La sugerencia habitual se basa en palabras clave y funciona sin red. La IA pública es opcional, solo con consentimiento y verificación.</p>
     </section>
 
     <section class="studio-view" data-studio-panel="templates" hidden>
@@ -364,7 +364,7 @@
                       <button class="text-button" type="button" id="regenerateArtifactBtn">Regenerar archivo</button>
                       <button class="text-button" type="button" id="restoreArtifactBtn">Restaurar generado</button>
                     </div>
-                    <p class="artifact-validation" id="artifactValidation"></p>
+                    <p class="artifact-validation" id="artifactValidation"></p><details class="studio-ai-card"><summary>IA pública Free · mejorar prompt (opcional)</summary><p class="studio-muted">Solo archivos Markdown de la receta, seleccionados explícitamente. La IA propone un bloque adicional de restricciones y pruebas sin borrar el texto original. No envíes contenido sensible.</p><div id="artifactAiWidget"></div><p id="artifactAiStatus" role="status"></p><pre id="artifactAiPreview" hidden></pre><div class="artifact-actions"><button type="button" class="ui-button primary" id="artifactAiApply" disabled>Adjuntar propuesta al archivo</button><button type="button" class="ui-button ghost" id="artifactAiDownload" disabled>Descargar propuesta JSON</button></div></details>
                   </div>
                 </div>
               </div>

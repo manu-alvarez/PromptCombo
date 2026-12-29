@@ -40,7 +40,7 @@ Cada receta declara objetivo, ejemplo, preguntas, destinos compatibles, entregab
 5. **Revisión**: edita, valida y corrige.
 6. **Exportación**: copia, descarga un archivo, un ZIP o el proyecto JSON.
 
-La interpretación es local y transparente: usa términos y categorías, no un modelo generativo. Si no reconoce la petición, muestra opciones en lugar de inventar una intención.
+La interpretación habitual es local y transparente: usa términos y categorías, no un modelo generativo. Si no reconoce la petición, muestra opciones en lugar de inventar una intención.
 
 ## Biblioteca de recursos
 
@@ -141,7 +141,7 @@ coherente no demuestra el comportamiento de un modelo externo.
 
 PromptCombo genera archivos; **no los ejecuta**.
 
-- No llama a modelos, no instala dependencias y no aplica permisos.
+- El generador local no llama a modelos. La asistencia IA pública opcional solo se habilita mediante status autorizado, consentimiento y Turnstile; no instala dependencias ni aplica permisos.
 - Generar un `AGENTS.md` no ejecuta un agente.
 - Generar un `SKILL.md` no instala una skill.
 - Generar una configuración no concede acceso.
@@ -290,3 +290,7 @@ Los problemas conocidos y los límites de compatibilidad se mantienen en las [no
 ## Licencia
 
 MIT © 2026 Manu Álvarez. Consulta [LICENSE](LICENSE).
+
+## Asistencia IA pública opcional
+
+El generador local funciona sin conexión. Puedes refinar una necesidad mediante JSON validado de objetivo, restricciones y criterios, y aplicarlo voluntariamente al flujo de recetas. En un archivo Markdown seleccionado, la IA propone un bloque adicional validado; solo se adjunta si el original no cambió y el usuario pulsa aplicar. No sustituye el prompt original ni la validación del proyecto. Se pueden descargar las propuestas JSON. La app solo consulta el gateway al activar expresamente; si promptcombo no está habilitado, falta consentimiento, Turnstile, o cuota, conserva el flujo local sin fallback. No solicita ni guarda claves, no ejecuta artefactos y no envía datos automáticamente.

@@ -1,6 +1,6 @@
 # ADR 0001 · PromptCombo es un compositor de prompts, no un runtime de agentes
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada (la excepción de asistencia textual optativa se documenta en ADR 0002)
 - **Fecha:** 2026-11-03
 - **Ámbito:** producto, arquitectura y documentación
 
