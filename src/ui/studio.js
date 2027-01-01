@@ -259,7 +259,7 @@ function initPublicReview(){
   let goalDraft=null, originalGoal='', artifactDraft=null, requestedArtifact=null;
   const resetGoal=()=>{goalDraft=null;byId('goalAiApply').disabled=true;byId('goalAiDownload').disabled=true;byId('goalAiPreview').hidden=true;};
   const resetArtifact=()=>{artifactDraft=null;requestedArtifact=null;byId('artifactAiApply').disabled=true;byId('artifactAiDownload').disabled=true;byId('artifactAiPreview').hidden=true;};
-  mountPublicAssist(byId('goalAiWidget'),{app:'promptcombo',label:'Refinar necesidad con IA',getText:()=>{
+  mountPublicAssist(byId('goalAiWidget'),{app:'promptcombo',sharedEligible:true,label:'Refinar necesidad con IA',getText:()=>{
     resetGoal();originalGoal=els.studioGoal.value.trim();if(!originalGoal)throw Error('Describe primero qué necesitas.');
     return 'Mejora esta necesidad para un generador local de prompts e instrucciones. Devuelve SOLO JSON estricto {"goal":"…","constraints":["…"],"acceptance":["…"]}. Objetivo conciso, hasta cinco restricciones y criterios de aceptación concretos. No afirmes capacidades o permisos ni inventes acciones. Necesidad: '+originalGoal;
   },onResult:r=>{try{goalDraft=parseGoalDraft(r.text);byId('goalAiPreview').textContent=goalText(goalDraft);byId('goalAiPreview').hidden=false;byId('goalAiApply').disabled=false;byId('goalAiDownload').disabled=false;byId('goalAiStatus').textContent='Borrador validado. Revísalo antes de aplicar.';}catch{byId('goalAiStatus').textContent='La respuesta no cumple el contrato. No se aplicó ningún cambio.';}}});
